@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\project_IntegrationDB\\IntegrationDB\\IntegrationDB\\IntegrationDB.sqlproj",
+      "projectUniqueName": "F:\\sqlprojects\\IntegrationDB\\IntegrationDB\\IntegrationDB.sqlproj",
       "projectName": "IntegrationDB",
-      "projectPath": "F:\\project_IntegrationDB\\IntegrationDB\\IntegrationDB\\IntegrationDB.sqlproj",
+      "projectPath": "F:\\sqlprojects\\IntegrationDB\\IntegrationDB\\IntegrationDB.sqlproj",
       "packagesPath": "C:\\Users\\sysadmin\\.nuget\\packages\\",
-      "outputPath": "F:\\project_IntegrationDB\\IntegrationDB\\IntegrationDB\\obj\\",
+      "outputPath": "F:\\sqlprojects\\IntegrationDB\\IntegrationDB\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\sysadmin\\AppData\\Roaming\\NuGet\\NuGet.Config"
