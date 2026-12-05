@@ -1,0 +1,13 @@
+CREATE TABLE [GB].[UFD1] (
+    [TableID]  NVARCHAR (21)  COLLATE SQL_Latin1_General_CP850_CI_AS NOT NULL,
+    [FieldID]  SMALLINT       NOT NULL,
+    [IndexID]  SMALLINT       NOT NULL,
+    [FldValue] NVARCHAR (254) COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    [Descr]    NVARCHAR (254) COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    [FldDate]  DATETIME       NULL,
+    CONSTRAINT [UFD1_PRIMARY] PRIMARY KEY CLUSTERED ([TableID] ASC, [FieldID] ASC, [IndexID] ASC)
+);
+
+
+GO
+

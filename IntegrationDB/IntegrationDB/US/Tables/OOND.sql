@@ -1,0 +1,10 @@
+CREATE TABLE [US].[OOND] (
+    [IndCode] INT            NOT NULL,
+    [IndName] NVARCHAR (40)  COLLATE SQL_Latin1_General_CP850_CI_AS NOT NULL,
+    [IndDesc] NVARCHAR (120) COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    CONSTRAINT [OOND_PRIMARY] PRIMARY KEY CLUSTERED ([IndCode] ASC)
+);
+
+
+GO
+

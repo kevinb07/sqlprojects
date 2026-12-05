@@ -1,0 +1,11 @@
+CREATE TABLE [US].[OCQG] (
+    [GroupCode] SMALLINT      NOT NULL,
+    [GroupName] NVARCHAR (50) COLLATE SQL_Latin1_General_CP850_CI_AS NOT NULL,
+    [UserSign]  SMALLINT      NULL,
+    [Filler]    NVARCHAR (10) COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    CONSTRAINT [OCQG_PRIMARY] PRIMARY KEY CLUSTERED ([GroupCode] ASC)
+);
+
+
+GO
+

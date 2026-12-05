@@ -1,0 +1,17 @@
+CREATE TABLE [US].[OUSR] (
+    [USERID]     SMALLINT        NOT NULL,
+    [USER_CODE]  NVARCHAR (25)   COLLATE SQL_Latin1_General_CP850_CI_AS NOT NULL,
+    [U_NAME]     NVARCHAR (155)  COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    [SUPERUSER]  CHAR (1)        COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    [DISCOUNT]   NUMERIC (19, 6) NULL,
+    [E_Mail]     NVARCHAR (100)  COLLATE SQL_Latin1_General_CP850_CI_AS NULL,
+    [userSign]   SMALLINT        NULL,
+    [createDate] DATETIME        NULL,
+    [userSign2]  SMALLINT        NULL,
+    [updateDate] DATETIME        NULL,
+    CONSTRAINT [OUSR_PRIMARY] PRIMARY KEY CLUSTERED ([USERID] ASC)
+);
+
+
+GO
+

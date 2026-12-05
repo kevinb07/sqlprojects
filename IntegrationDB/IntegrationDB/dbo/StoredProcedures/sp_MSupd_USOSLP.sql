@@ -1,0 +1,93 @@
+create procedure [sp_MSupd_USOSLP]
+		@c1 int = NULL,
+		@c2 nvarchar(155) = NULL,
+		@c3 nvarchar(50) = NULL,
+		@c4 numeric(19,6) = NULL,
+		@c5 smallint = NULL,
+		@c6 char(1) = NULL,
+		@c7 char(1) = NULL,
+		@c8 smallint = NULL,
+		@c9 int = NULL,
+		@c10 char(1) = NULL,
+		@c11 nvarchar(50) = NULL,
+		@c12 nvarchar(50) = NULL,
+		@c13 nvarchar(50) = NULL,
+		@c14 nvarchar(100) = NULL,
+		@c15 char(1) = NULL,
+		@c16 nvarchar(100) = NULL,
+		@pkc1 int = NULL,
+		@bitmap binary(2)
+as
+begin  
+	declare @primarykey_text nvarchar(100) = ''
+if (substring(@bitmap,1,1) & 1 = 1)
+begin 
+
+update [US].[OSLP] set
+		[SlpCode] = case substring(@bitmap,1,1) & 1 when 1 then @c1 else [SlpCode] end,
+		[SlpName] = case substring(@bitmap,1,1) & 2 when 2 then @c2 else [SlpName] end,
+		[Memo] = case substring(@bitmap,1,1) & 4 when 4 then @c3 else [Memo] end,
+		[Commission] = case substring(@bitmap,1,1) & 8 when 8 then @c4 else [Commission] end,
+		[GroupCode] = case substring(@bitmap,1,1) & 16 when 16 then @c5 else [GroupCode] end,
+		[Locked] = case substring(@bitmap,1,1) & 32 when 32 then @c6 else [Locked] end,
+		[DataSource] = case substring(@bitmap,1,1) & 64 when 64 then @c7 else [DataSource] end,
+		[UserSign] = case substring(@bitmap,1,1) & 128 when 128 then @c8 else [UserSign] end,
+		[EmpID] = case substring(@bitmap,2,1) & 1 when 1 then @c9 else [EmpID] end,
+		[Active] = case substring(@bitmap,2,1) & 2 when 2 then @c10 else [Active] end,
+		[Telephone] = case substring(@bitmap,2,1) & 4 when 4 then @c11 else [Telephone] end,
+		[Mobil] = case substring(@bitmap,2,1) & 8 when 8 then @c12 else [Mobil] end,
+		[Fax] = case substring(@bitmap,2,1) & 16 when 16 then @c13 else [Fax] end,
+		[Email] = case substring(@bitmap,2,1) & 32 when 32 then @c14 else [Email] end,
+		[DPPStatus] = case substring(@bitmap,2,1) & 64 when 64 then @c15 else [DPPStatus] end,
+		[EncryptIV] = case substring(@bitmap,2,1) & 128 when 128 then @c16 else [EncryptIV] end
+	where [SlpCode] = @pkc1
+if @@rowcount = 0
+    if @@microsoftversion>0x07320000
+		Begin
+			if exists (Select * from sys.all_parameters where object_id = OBJECT_ID('sp_MSreplraiserror') and [name] = '@param3')
+			Begin
+				
+				set @primarykey_text = @primarykey_text + '[SlpCode] = ' + convert(nvarchar(100),@pkc1,1)
+				exec sp_MSreplraiserror @errorid=20598, @param1=N'[US].[OSLP]', @param2=@primarykey_text, @param3=13233 
+			End
+			Else
+				exec sp_MSreplraiserror @errorid=20598
+		End
+end  
+else
+begin 
+
+update [US].[OSLP] set
+		[SlpName] = case substring(@bitmap,1,1) & 2 when 2 then @c2 else [SlpName] end,
+		[Memo] = case substring(@bitmap,1,1) & 4 when 4 then @c3 else [Memo] end,
+		[Commission] = case substring(@bitmap,1,1) & 8 when 8 then @c4 else [Commission] end,
+		[GroupCode] = case substring(@bitmap,1,1) & 16 when 16 then @c5 else [GroupCode] end,
+		[Locked] = case substring(@bitmap,1,1) & 32 when 32 then @c6 else [Locked] end,
+		[DataSource] = case substring(@bitmap,1,1) & 64 when 64 then @c7 else [DataSource] end,
+		[UserSign] = case substring(@bitmap,1,1) & 128 when 128 then @c8 else [UserSign] end,
+		[EmpID] = case substring(@bitmap,2,1) & 1 when 1 then @c9 else [EmpID] end,
+		[Active] = case substring(@bitmap,2,1) & 2 when 2 then @c10 else [Active] end,
+		[Telephone] = case substring(@bitmap,2,1) & 4 when 4 then @c11 else [Telephone] end,
+		[Mobil] = case substring(@bitmap,2,1) & 8 when 8 then @c12 else [Mobil] end,
+		[Fax] = case substring(@bitmap,2,1) & 16 when 16 then @c13 else [Fax] end,
+		[Email] = case substring(@bitmap,2,1) & 32 when 32 then @c14 else [Email] end,
+		[DPPStatus] = case substring(@bitmap,2,1) & 64 when 64 then @c15 else [DPPStatus] end,
+		[EncryptIV] = case substring(@bitmap,2,1) & 128 when 128 then @c16 else [EncryptIV] end
+	where [SlpCode] = @pkc1
+if @@rowcount = 0
+    if @@microsoftversion>0x07320000
+		Begin
+			if exists (Select * from sys.all_parameters where object_id = OBJECT_ID('sp_MSreplraiserror') and [name] = '@param3')
+			Begin
+				
+				set @primarykey_text = @primarykey_text + '[SlpCode] = ' + convert(nvarchar(100),@pkc1,1)
+				exec sp_MSreplraiserror @errorid=20598, @param1=N'[US].[OSLP]', @param2=@primarykey_text, @param3=13233 
+			End
+			Else
+				exec sp_MSreplraiserror @errorid=20598
+		End
+end 
+end
+
+GO
+

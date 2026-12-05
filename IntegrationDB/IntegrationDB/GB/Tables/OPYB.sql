@@ -1,0 +1,9 @@
+CREATE TABLE [GB].[OPYB] (
+    [AbsEntry] INT           NOT NULL,
+    [PayBlock] NVARCHAR (50) COLLATE SQL_Latin1_General_CP850_CI_AS NOT NULL,
+    CONSTRAINT [OPYB_PRIMARY] PRIMARY KEY CLUSTERED ([AbsEntry] ASC)
+);
+
+
+GO
+
